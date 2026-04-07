@@ -30,13 +30,49 @@ nav ul li a {
 
 main {
     padding: 2rem;
-    max-width: 800px;
+    max-width: 1000px;
     margin: auto;
     background: #fff;
+    min-height: 80vh;
 }
 
-h1, h2 {
+h1, h2, h3 {
     color: #333;
+}
+
+#hero {
+    text-align: center;
+    padding: 5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+#hero p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.cta-button {
+    display: inline-block;
+    background: #333;
+    color: #fff;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    transition: background 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #555;
 }
 
 .grid {
@@ -87,11 +123,24 @@ button:hover {
 
 footer {
     text-align: center;
-    padding: 1rem 0;
+    padding: 2rem 0;
     background: #333;
     color: #fff;
-    position: relative;
-    bottom: 0;
     width: 100%;
     margin-top: 2rem;
+}
+
+.social-links {
+    margin-bottom: 1rem;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
 }
