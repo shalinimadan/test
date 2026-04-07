@@ -49,11 +49,18 @@ h1, h2 {
     border: 1px solid #ddd;
     padding: 1rem;
     text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
 .project-item img {
     max-width: 100%;
     height: auto;
+    border-radius: 4px;
 }
 
 form {
@@ -78,7 +85,9 @@ button {
     background: #333;
     color: #fff;
     border: none;
+    border-radius: 4px;
     cursor: pointer;
+    transition: background 0.3s ease;
 }
 
 button:hover {
