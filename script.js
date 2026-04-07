@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('name').value;
-            alert(`Thank you for your message, ${name}!`);
+            const subject = document.getElementById('subject').value;
+            alert(`Thank you for your message, ${name}! We have received your inquiry regarding "${subject}".`);
             contactForm.reset();
         });
     }
