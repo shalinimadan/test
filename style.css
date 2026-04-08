@@ -95,3 +95,17 @@ footer {
     width: 100%;
     margin-top: 2rem;
 }
+
+.social-links {
+    margin-top: 0.5rem;
+}
+
+.social-links a {
+    color: #fff;
+    margin: 0 0.5rem;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
