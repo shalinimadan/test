@@ -3,14 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>GatherTime Meeting Poll</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav>
+    <a class="skip-link" href="#poll-form">Skip to poll form</a>
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Primary navigation">
+            <a class="brand" href="index.html" aria-label="GatherTime home">GatherTime</a>
             <ul>
-                <li><a href="index.html">Home</a></li>
+                <li><a aria-current="page" href="index.html">Poll</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
@@ -18,32 +21,78 @@
     </header>
 
     <main>
-        <h1>Welcome to My Portfolio</h1>
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="grid">
-                <div class="project-item">
-                    <img src="https://via.placeholder.com/300" alt="Project 1">
-                    <p>Project 1 Description</p>
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Meeting availability poll</p>
+                <h1 id="page-title">Find the time that works for everyone.</h1>
+                <p class="hero-copy">Add attendee availability for the proposed time slots below. Results update instantly and stay on this device for quick planning.</p>
+            </div>
+            <div class="hero-card" aria-label="Current leading time">
+                <span class="hero-card__label">Best option</span>
+                <strong id="best-slot">No votes yet</strong>
+                <span id="best-slot-detail">Add availability to see a recommendation.</span>
+            </div>
+        </section>
+
+        <section class="poll-shell" aria-labelledby="poll-title">
+            <div class="panel form-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Step 1</p>
+                    <h2 id="poll-title">Share your availability</h2>
                 </div>
-                <div class="project-item">
-                    <img src="https://via.placeholder.com/300" alt="Project 2">
-                    <p>Project 2 Description</p>
+
+                <form id="poll-form" novalidate>
+                    <div class="field-group">
+                        <label for="attendee-name">Your name</label>
+                        <input id="attendee-name" name="attendee-name" type="text" autocomplete="name" placeholder="Alex Morgan" required>
+                        <p class="field-hint">Names help the group compare responses.</p>
+                    </div>
+
+                    <fieldset>
+                        <legend>Choose every time you can attend</legend>
+                        <p class="field-hint">Use Tab to move through options and Space to select a time.</p>
+                        <div id="slot-options" class="slot-options"></div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">Save availability</button>
+                        <button type="button" id="clear-form" class="secondary-button">Clear form</button>
+                    </div>
+                    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="panel results-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">Step 2</p>
+                    <h2>Compare the group</h2>
                 </div>
-                <div class="project-item">
-                    <img src="https://via.placeholder.com/300" alt="Project 3">
-                    <p>Project 3 Description</p>
+
+                <div class="summary-grid" aria-label="Poll summary">
+                    <div>
+                        <span id="attendee-count" class="metric">0</span>
+                        <span class="metric-label">attendees</span>
+                    </div>
+                    <div>
+                        <span id="slot-count" class="metric">0</span>
+                        <span class="metric-label">time slots</span>
+                    </div>
                 </div>
-                <div class="project-item">
-                    <img src="https://via.placeholder.com/300" alt="Project 4">
-                    <p>Project 4 Description</p>
+
+                <div id="results" class="results-list" aria-live="polite"></div>
+
+                <div class="attendee-card">
+                    <h3>Attendee responses</h3>
+                    <ul id="attendee-list" class="attendee-list"></ul>
                 </div>
+
+                <button type="button" id="reset-poll" class="danger-button">Reset poll</button>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2023 My Portfolio</p>
+        <p>&copy; 2026 GatherTime. Built for quick, inclusive scheduling.</p>
     </footer>
 
     <script src="script.js"></script>
