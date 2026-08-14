@@ -41,6 +41,16 @@
                     <h2 id="poll-title">Share your availability</h2>
                 </div>
 
+                <div class="timezone-picker">
+                    <label for="user-timezone">Your current timezone:</label>
+                    <div class="timezone-select-wrapper">
+                        <select id="user-timezone" aria-label="Select your timezone">
+                            <option value="auto">Detecting timezone...</option>
+                        </select>
+                        <span id="detected-tz-badge" class="tz-badge">Auto</span>
+                    </div>
+                </div>
+
                 <form id="poll-form" novalidate>
                     <div class="field-group">
                         <label for="attendee-name">Your name</label>
