@@ -13,9 +13,11 @@ const usTimeZones = [
     { name: 'Eastern', zone: 'America/New_York', code: 'ET' },
     { name: 'Central', zone: 'America/Chicago', code: 'CT' },
     { name: 'Mountain', zone: 'America/Denver', code: 'MT' },
+    { name: 'Arizona (Mountain Standard)', zone: 'America/Phoenix', code: 'MST' },
     { name: 'Pacific', zone: 'America/Los_Angeles', code: 'PT' },
     { name: 'Alaska', zone: 'America/Anchorage', code: 'AKT' },
-    { name: 'Hawaii', zone: 'Pacific/Honolulu', code: 'HT' }
+    { name: 'Hawaii', zone: 'Pacific/Honolulu', code: 'HT' },
+    { name: 'UTC', zone: 'UTC', code: 'UTC' }
 ];
 
 let userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
@@ -42,6 +44,17 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "'": '&#39;'
 }[char]));
 
+const getTimeZoneAbbr = (timeZone) => {
+    try {
+        const date = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' }).formatToParts(date);
+        const tzPart = parts.find(p => p.type === 'timeZoneName');
+        return tzPart ? tzPart.value : timeZone;
+    } catch (e) {
+        return timeZone;
+    }
+};
+
 const formatSlotTime = (isoString, timeZone, options = {}) => {
     try {
         const date = new Date(isoString);
@@ -60,46 +73,47 @@ const formatSlotTime = (isoString, timeZone, options = {}) => {
     }
 };
 
-const formatShortTime = (isoString, timeZone) => {
-    try {
-        const date = new Date(isoString);
-        return new Intl.DateTimeFormat('en-US', {
-            timeZone,
-            hour: 'numeric',
-            minute: '2-digit'
-        }).format(date);
-    } catch (e) {
-        return '';
-    }
-};
-
 const populateTimezoneSelector = () => {
     const tzSelect = document.getElementById('user-timezone');
+    const badge = document.getElementById('detected-tz-badge');
     if (!tzSelect) return;
 
     const detected = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
-    const savedTz = localStorage.getItem(TIMEZONE_KEY);
+    let savedTz = localStorage.getItem(TIMEZONE_KEY);
+
     if (savedTz) {
-        userTimeZone = savedTz;
-    } else {
-        userTimeZone = detected;
+        try {
+            Intl.DateTimeFormat(undefined, { timeZone: savedTz });
+        } catch (e) {
+            savedTz = null;
+        }
     }
 
-    const optionsList = [
-        { label: `Detected (${detected})`, value: detected },
-        ...usTimeZones.map((tz) => ({ label: `US ${tz.name} (${tz.code})`, value: tz.zone }))
-    ];
+    userTimeZone = savedTz || detected;
 
-    // Add current userTimeZone if not present in optionsList
-    if (!optionsList.some((opt) => opt.value === userTimeZone)) {
-        optionsList.push({ label: userTimeZone, value: userTimeZone });
+    const detectedAbbr = getTimeZoneAbbr(detected);
+
+    let html = `<optgroup label="Auto Detected">`;
+    html += `<option value="${escapeHtml(detected)}">Detected Local (${detected} - ${detectedAbbr})</option>`;
+    html += `</optgroup><optgroup label="US Time Zones">`;
+
+    usTimeZones.forEach((tz) => {
+        const abbr = getTimeZoneAbbr(tz.zone);
+        html += `<option value="${escapeHtml(tz.zone)}">${escapeHtml(tz.name)} (${tz.code} - ${abbr})</option>`;
+    });
+    html += `</optgroup>`;
+
+    if (userTimeZone !== detected && !usTimeZones.some((tz) => tz.zone === userTimeZone)) {
+        const customAbbr = getTimeZoneAbbr(userTimeZone);
+        html += `<optgroup label="Custom Selected"><option value="${escapeHtml(userTimeZone)}">${escapeHtml(userTimeZone)} (${customAbbr})</option></optgroup>`;
     }
 
-    tzSelect.innerHTML = optionsList.map((opt) => `
-        <option value="${escapeHtml(opt.value)}" ${opt.value === userTimeZone ? 'selected' : ''}>
-            ${escapeHtml(opt.label)}
-        </option>
-    `).join('');
+    tzSelect.innerHTML = html;
+    tzSelect.value = userTimeZone;
+
+    if (badge) {
+        badge.textContent = getTimeZoneAbbr(userTimeZone);
+    }
 };
 
 const createSlotOption = (slot, index) => {
@@ -139,7 +153,6 @@ const renderSlotOptions = () => {
     const container = document.getElementById('slot-options');
     if (!container) return;
 
-    // Save checked states if re-rendering due to timezone change
     const checkedValues = Array.from(container.querySelectorAll('input[name="availability"]:checked')).map((cb) => cb.value);
 
     container.innerHTML = '';
@@ -212,16 +225,21 @@ const resetForm = () => {
     if (form) form.reset();
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+const initApp = () => {
     populateTimezoneSelector();
     renderSlotOptions();
     renderResults();
 
     const tzSelect = document.getElementById('user-timezone');
+    const badge = document.getElementById('detected-tz-badge');
+
     if (tzSelect) {
         tzSelect.addEventListener('change', (e) => {
             userTimeZone = e.target.value;
             localStorage.setItem(TIMEZONE_KEY, userTimeZone);
+            if (badge) {
+                badge.textContent = getTimeZoneAbbr(userTimeZone);
+            }
             renderSlotOptions();
             renderResults();
         });
@@ -277,4 +295,10 @@ document.addEventListener('DOMContentLoaded', () => {
             contactForm.reset();
         });
     }
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
